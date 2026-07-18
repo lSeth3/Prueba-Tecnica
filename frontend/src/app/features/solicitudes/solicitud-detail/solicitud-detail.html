@@ -1,0 +1,111 @@
+<div class="pagina">
+  <a routerLink="/solicitudes" class="volver">&larr; Volver al listado</a>
+
+  @if (cargando()) {
+    <p class="estado-info">Cargando...</p>
+  } @else if (solicitud(); as s) {
+    <div class="detalle">
+      <header class="detalle__encabezado">
+        <h1>{{ s.titulo }}</h1>
+        <span class="badge" [attr.data-estado]="s.estado.nombre">{{
+          etiqueta(s.estado.nombre)
+        }}</span>
+      </header>
+
+      <dl class="detalle__lista">
+        <dt>Tipo</dt>
+        <dd>{{ s.tipo }}</dd>
+
+        <dt>Recurso</dt>
+        <dd>{{ s.recurso }}</dd>
+
+        <dt>Descripción</dt>
+        <dd>{{ s.descripcion || '—' }}</dd>
+
+        <dt>Fecha inicio</dt>
+        <dd>{{ s.fechaInicio | date: 'medium' }}</dd>
+
+        <dt>Fecha fin</dt>
+        <dd>{{ s.fechaFin | date: 'medium' }}</dd>
+
+        <dt>Solicitante</dt>
+        <dd>{{ s.solicitante.nombre }} ({{ s.solicitante.email }})</dd>
+
+        @if (s.aprobador) {
+          <dt>Gestionada por</dt>
+          <dd>{{ s.aprobador.nombre }}</dd>
+        }
+      </dl>
+
+      @if (puedeEditar()) {
+        <div class="acciones">
+          <a
+            [routerLink]="['/solicitudes', s.id, 'editar']"
+            class="boton-link boton-link--secundario"
+            >Editar</a
+          >
+          <button type="button" class="peligro" (click)="eliminar()">Eliminar</button>
+        </div>
+      }
+
+      @if (transiciones().length > 0) {
+        <div class="transiciones">
+          <h2>Acciones disponibles</h2>
+          <div class="acciones">
+            @for (t of transiciones(); track t.id) {
+              <button
+                type="button"
+                [disabled]="ejecutandoTransicion()"
+                (click)="ejecutarTransicion(t.estadoDestino.nombre)"
+              >
+                Pasar a "{{ etiqueta(t.estadoDestino.nombre) }}"
+              </button>
+            }
+          </div>
+        </div>
+      } @else {
+        <p class="estado-info">
+          No tienes acciones disponibles para esta solicitud en su estado actual.
+        </p>
+      }
+    </div>
+  }
+
+  @if (mostrandoConfirmacionEliminar()) {
+    <div class="modal-backdrop" role="presentation">
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirmar-eliminacion-titulo"
+      >
+        <h2 id="confirmar-eliminacion-titulo">Eliminar solicitud</h2>
+        <p>
+          Esta solicitud en borrador dejará de aparecer en tus listados. No se borra su historial.
+        </p>
+        <div class="acciones acciones--modal">
+          <button
+            type="button"
+            class="boton-link boton-link--secundario"
+            [disabled]="eliminando()"
+            (click)="cancelarEliminacion()"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            class="peligro"
+            [disabled]="eliminando()"
+            (click)="confirmarEliminacion()"
+          >
+            @if (eliminando()) {
+              Eliminando...
+            } @else {
+              Eliminar
+            }
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+</div>

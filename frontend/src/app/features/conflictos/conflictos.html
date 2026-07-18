@@ -1,0 +1,32 @@
+<div class="pagina">
+  <h1>Conflictos de recursos</h1>
+  <p class="subtitulo">
+    Solicitudes vigentes (no rechazadas ni vencidas) que compiten por el mismo recurso en fechas
+    solapadas.
+  </p>
+
+  @if (cargando()) {
+    <p class="estado-info">Buscando conflictos...</p>
+  } @else if (conflictos().length === 0) {
+    <p class="estado-info">No hay conflictos de recursos en este momento.</p>
+  } @else {
+    <div class="lista">
+      @for (c of conflictos(); track c.a.id + c.b.id) {
+        <div class="conflicto">
+          <span class="conflicto__recurso">{{ c.a.recurso }}</span>
+          <div class="conflicto__par">
+            <a [routerLink]="['/solicitudes', c.a.id]" class="conflicto__item">
+              {{ c.a.titulo }} — {{ c.a.fechaInicio | date: 'short' }} a
+              {{ c.a.fechaFin | date: 'short' }}
+            </a>
+            <span class="conflicto__vs">vs</span>
+            <a [routerLink]="['/solicitudes', c.b.id]" class="conflicto__item">
+              {{ c.b.titulo }} — {{ c.b.fechaInicio | date: 'short' }} a
+              {{ c.b.fechaFin | date: 'short' }}
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

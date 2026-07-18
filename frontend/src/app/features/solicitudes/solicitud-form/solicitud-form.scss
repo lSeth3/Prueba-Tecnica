@@ -1,0 +1,67 @@
+.pagina {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.4rem;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--color-texto-tenue);
+
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+    color: var(--color-texto);
+  }
+}
+
+.campo-fila {
+  display: flex;
+  gap: 1rem;
+
+  .campo {
+    flex: 1;
+  }
+}
+
+.campo__error {
+  color: var(--color-error);
+}
+
+.acciones {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.estado-info {
+  color: var(--color-texto-tenue);
+  padding: 2rem 0;
+  text-align: center;
+}

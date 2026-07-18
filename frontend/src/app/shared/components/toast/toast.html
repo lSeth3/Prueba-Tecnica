@@ -1,0 +1,19 @@
+<div class="toast-container">
+  @for (n of notificacionService.notificaciones(); track n.id) {
+    <div
+      class="toast"
+      [class.toast--error]="n.tipo === 'error'"
+      [class.toast--exito]="n.tipo === 'exito'"
+    >
+      <span>{{ n.mensaje }}</span>
+      <button
+        type="button"
+        class="toast__cerrar"
+        (click)="notificacionService.cerrar(n.id)"
+        aria-label="Cerrar"
+      >
+        &times;
+      </button>
+    </div>
+  }
+</div>

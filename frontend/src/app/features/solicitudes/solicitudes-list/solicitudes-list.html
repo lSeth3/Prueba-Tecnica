@@ -1,0 +1,73 @@
+<div class="pagina">
+  <header class="pagina__encabezado">
+    <h1>Solicitudes</h1>
+    @if (authService.usuario()?.rol === roles.EMPLEADO) {
+      <a routerLink="/solicitudes/nueva" class="boton-link">+ Nueva solicitud</a>
+    }
+  </header>
+
+  <div class="filtros">
+    <label>
+      <span>Estado</span>
+      <select [value]="filtroEstado()" (change)="cambiarFiltroEstado($any($event.target).value)">
+        <option value="">Todos</option>
+        @for (estado of estadosService.catalogo(); track estado.id) {
+          <option [value]="estado.nombre">{{ etiqueta(estado.nombre) }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span>Tipo</span>
+      <select [value]="filtroTipo()" (change)="cambiarFiltroTipo($any($event.target).value)">
+        <option value="">Todos</option>
+        @for (tipo of tipos; track tipo) {
+          <option [value]="tipo">{{ tipo }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (solicitudesService.cargando()) {
+    <p class="estado-info">Cargando solicitudes...</p>
+  } @else if (solicitudesService.error()) {
+    <p class="estado-info estado-info--error">{{ solicitudesService.error() }}</p>
+  } @else if (solicitudesService.solicitudes().length === 0) {
+    <p class="estado-info">No hay solicitudes que coincidan con los filtros.</p>
+  } @else {
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Tipo</th>
+          <th>Recurso</th>
+          <th>Fechas</th>
+          <th>Estado</th>
+          @if (authService.usuario()?.rol === roles.APROBADOR) {
+            <th>Solicitante</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (solicitud of solicitudesService.solicitudes(); track solicitud.id) {
+          <tr [routerLink]="['/solicitudes', solicitud.id]" class="tabla__fila">
+            <td>{{ solicitud.titulo }}</td>
+            <td>{{ solicitud.tipo }}</td>
+            <td>{{ solicitud.recurso }}</td>
+            <td>
+              {{ solicitud.fechaInicio | date: 'short' }} – {{ solicitud.fechaFin | date: 'short' }}
+            </td>
+            <td>
+              <span class="badge" [attr.data-estado]="solicitud.estado.nombre">{{
+                etiqueta(solicitud.estado.nombre)
+              }}</span>
+            </td>
+            @if (authService.usuario()?.rol === roles.APROBADOR) {
+              <td>{{ solicitud.solicitante.nombre }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

@@ -1,0 +1,77 @@
+<div class="pagina">
+  <a routerLink="/solicitudes" class="volver">&larr; Volver al listado</a>
+  <h1>{{ modoEdicion() ? 'Editar solicitud' : 'Nueva solicitud' }}</h1>
+
+  @if (cargandoSolicitud()) {
+    <p class="estado-info">Cargando solicitud...</p>
+  } @else {
+    <form class="formulario" [formGroup]="form" (ngSubmit)="enviar()">
+      <label class="campo">
+        <span>Tipo</span>
+        <select formControlName="tipo">
+          @for (tipo of tipos; track tipo) {
+            <option [value]="tipo">{{ tipo }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="campo">
+        <span>Título</span>
+        <input type="text" formControlName="titulo" maxlength="150" />
+        @if (form.controls.titulo.errors?.['required'] && form.controls.titulo.touched) {
+          <small class="campo__error">El título es obligatorio.</small>
+        } @else if (form.controls.titulo.errors?.['minlength'] && form.controls.titulo.touched) {
+          <small class="campo__error">El título debe tener al menos 5 caracteres.</small>
+        }
+      </label>
+
+      <label class="campo">
+        <span>Descripción (opcional)</span>
+        <textarea formControlName="descripcion" rows="3"></textarea>
+      </label>
+
+      <label class="campo">
+        <span>Recurso (ej. sala, equipo, insumo o vehículo)</span>
+        <input type="text" formControlName="recurso" maxlength="120" />
+        @if (form.controls.recurso.errors?.['required'] && form.controls.recurso.touched) {
+          <small class="campo__error">El recurso es obligatorio.</small>
+        } @else if (form.controls.recurso.errors?.['minlength'] && form.controls.recurso.touched) {
+          <small class="campo__error">El recurso debe tener al menos 3 caracteres.</small>
+        }
+      </label>
+
+      <div class="campo-fila">
+        <label class="campo">
+          <span>Fecha inicio</span>
+          <input type="datetime-local" formControlName="fechaInicio" />
+          @if (form.controls.fechaInicio.invalid && form.controls.fechaInicio.touched) {
+            <small class="campo__error">La fecha de inicio es obligatoria.</small>
+          }
+        </label>
+
+        <label class="campo">
+          <span>Fecha fin</span>
+          <input type="datetime-local" formControlName="fechaFin" />
+          @if (form.controls.fechaFin.invalid && form.controls.fechaFin.touched) {
+            <small class="campo__error">La fecha de fin es obligatoria.</small>
+          }
+        </label>
+      </div>
+
+      @if (form.errors?.['rangoFechasInvalido'] && form.controls.fechaFin.touched) {
+        <small class="campo__error">La fecha de fin debe ser posterior a la fecha de inicio.</small>
+      }
+
+      <div class="acciones">
+        <button type="submit" [disabled]="cargando()">
+          @if (cargando()) {
+            Guardando...
+          } @else {
+            {{ modoEdicion() ? 'Guardar cambios' : 'Crear solicitud' }}
+          }
+        </button>
+        <a routerLink="/solicitudes" class="boton-link boton-link--secundario">Cancelar</a>
+      </div>
+    </form>
+  }
+</div>

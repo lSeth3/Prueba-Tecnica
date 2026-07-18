@@ -1,0 +1,18 @@
+@if (authService.estaAutenticado()) {
+  <nav class="nav">
+    <a routerLink="/solicitudes" class="nav__marca">Gestión de Solicitudes</a>
+    <div class="nav__enlaces">
+      <a routerLink="/solicitudes">Solicitudes</a>
+      @if (authService.usuario()?.rol === roles.APROBADOR) {
+        <a routerLink="/solicitudes/conflictos">Conflictos</a>
+      }
+    </div>
+    <div class="nav__usuario">
+      <span>{{ authService.usuario()?.nombre }} · {{ authService.usuario()?.rol }}</span>
+      <button type="button" class="secundario" (click)="salir()">Salir</button>
+    </div>
+  </nav>
+}
+
+<router-outlet />
+<app-toast />

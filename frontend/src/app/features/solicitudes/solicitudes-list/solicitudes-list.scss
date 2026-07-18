@@ -1,0 +1,101 @@
+.pagina {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.pagina__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+}
+
+.filtros {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--color-texto-tenue);
+  }
+}
+
+.estado-info {
+  color: var(--color-texto-tenue);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.estado-info--error {
+  color: var(--color-error);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--color-borde);
+    font-size: 0.9rem;
+  }
+
+  th {
+    color: var(--color-texto-tenue);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+}
+
+.tabla__fila {
+  cursor: pointer;
+}
+
+.tabla__fila:hover {
+  background: var(--color-fondo);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--color-borde);
+}
+
+.badge[data-estado='aprobada'] {
+  background: color-mix(in srgb, var(--color-exito) 20%, transparent);
+  color: var(--color-exito);
+}
+
+.badge[data-estado='rechazada'],
+.badge[data-estado='vencida'] {
+  background: color-mix(in srgb, var(--color-error) 20%, transparent);
+  color: var(--color-error);
+}
+
+.badge[data-estado='en_revision'],
+.badge[data-estado='enviada'] {
+  background: color-mix(in srgb, var(--color-advertencia) 25%, transparent);
+  color: var(--color-advertencia);
+}
