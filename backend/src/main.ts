@@ -4,11 +4,20 @@ import { NestFactory, Reflector } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 
+function parseCorsOrigin(origin: string): string | string[] {
+  const origins = origin
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+  return origins.length === 1 ? origins[0] : origins;
+}
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const config = app.get(ConfigService);
   app.enableCors({
-    origin: config.getOrThrow<string>('cors.origin'),
+    origin: parseCorsOrigin(config.getOrThrow<string>('cors.origin')),
   });
   app.useGlobalPipes(
     new ValidationPipe({
