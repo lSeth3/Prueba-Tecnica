@@ -1,4 +1,4 @@
-import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
+import { ClassSerializerInterceptor, Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory, Reflector } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -33,6 +33,8 @@ async function bootstrap() {
   );
   SwaggerModule.setup('docs', app, document);
 
-  await app.listen(config.getOrThrow<number>('port'));
+  const port = config.getOrThrow<number>('port');
+  await app.listen(port);
+  Logger.log(`Backend corriendo en el puerto ${port}`, 'Bootstrap');
 }
 void bootstrap();
